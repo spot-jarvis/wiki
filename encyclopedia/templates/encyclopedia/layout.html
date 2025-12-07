@@ -23,7 +23,12 @@
                     <a href="{% url 'new_page' %}">Create new page</a>
                 </div>
                 <div>
-                    Random Page
+                    {% if title %}
+                    <a href="{% url 'edit_entry' title %}">Edit this page </a>
+                    {% endif %}
+                </div>
+                <div>
+                   <a href="{% url 'random' %}">Random Page</a>
                 </div>
                 {% block nav %}
                 {% endblock %}
